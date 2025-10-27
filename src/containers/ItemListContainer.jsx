@@ -5,7 +5,7 @@ import getProducts from "../data/productos";
 
 function ItemListContainer() {
   const [productos, setProductos] = useState([]);
-  const { categoryId } = useParams(); // <- Aquí recibimos "ropa" o "calzado"
+  const { categoryId } = useParams(); 
 
   useEffect(() => {
     getProducts().then(res => {

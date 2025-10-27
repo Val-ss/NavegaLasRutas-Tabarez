@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import getProducts from "../data/productos";
 
 const ItemDetailContainer = () => {
-  const { id } = useParams(); // 👈 acá capturás el id del producto
+  const { id } = useParams(); 
   const [producto, setProducto] = useState(null);
 
   useEffect(() => {
