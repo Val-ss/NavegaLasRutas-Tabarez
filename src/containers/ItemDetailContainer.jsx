@@ -1,27 +1,41 @@
 import { useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
-import getProducts from "../data/productos";
+import { useEffect, useState } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase";
 
-const ItemDetailContainer = () => {
-  const { id } = useParams(); 
+function ItemDetailContainer() {
+  const { id } = useParams();
   const [producto, setProducto] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getProducts().then((res) => {
-      const encontrado = res.find((prod) => prod.id === parseInt(id)); // 👈 lo busca por id
-      setProducto(encontrado);
+    const ref = doc(db, "productos", id);
+
+    getDoc(ref).then((snapshot) => {
+      if (snapshot.exists()) {
+        setProducto({ id: snapshot.id, ...snapshot.data() });
+      } else {
+        setProducto(null);
+      }
+      setLoading(false);
     });
   }, [id]);
 
-  if (!producto) return <p>Cargando producto...</p>;
+  if (loading) return <p>Cargando producto...</p>;
+  if (!producto) return <p>Producto no encontrado</p>;
 
   return (
-    <div>
+    <div style={{ textAlign: "center", padding: "2rem" }}>
+      <img 
+        src={producto.imagen} 
+        alt={producto.nombre} 
+        style={{ width: "300px", borderRadius: "10px" }}
+      />
       <h2>{producto.nombre}</h2>
       <p>Categoría: {producto.categoria}</p>
       <p>Precio: ${producto.precio}</p>
     </div>
   );
-};
+}
 
 export default ItemDetailContainer;

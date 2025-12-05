@@ -8,6 +8,8 @@ function NavBar() {
       <Link to="/">Inicio</Link> |{" "}
       <Link to="/category/ropa">Ropa</Link> |{" "}
       <Link to="/category/calzado">Calzado</Link>
+      <Link to="/cart">Carrito</Link>
+
     </nav>
   );
 }
